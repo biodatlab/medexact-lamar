@@ -24,11 +24,11 @@ Clinical decision extraction identifies text spans in discharge summaries that e
 
 We ensemble three Qwen3.5-4B variants trained under complementary strategies:
 
-| Model   | Training   | Description                                      |
-| ------- | ---------- | ------------------------------------------------ |
-| Model 1 | DFT + LoRA | Dynamic Fine-Tuning on original training set     |
-| Model 2 | DFT → GRPO | RLVR (DAPO + GDPO) initialized from Model 1      |
-| Model 3 | DFT + LoRA | DFT on training set augmented with pseudo-labels |
+| Model   | Training   | Description                                      | Weights |
+| ------- | ---------- | ------------------------------------------------ | ------- |
+| Model 1 | DFT + LoRA | Dynamic Fine-Tuning on original training set     | [🤗 biodatlab/Qwen3.5-4B_LoRA_DFT](https://huggingface.co/biodatlab/Qwen3.5-4B_LoRA_DFT) |
+| Model 2 | DFT → GRPO | RLVR (DAPO + GDPO) initialized from Model 1      | [🤗 biodatlab/Qwen3.5-4B_LoRA_DFT_GRPO_F1](https://huggingface.co/biodatlab/Qwen3.5-4B_LoRA_DFT_GRPO_F1) |
+| Model 3 | DFT + LoRA | DFT on training set augmented with pseudo-labels | [🤗 biodatlab/Qwen3.5-4B_LoRA_DFT_Pseudolabel_p10](https://huggingface.co/biodatlab/Qwen3.5-4B_LoRA_DFT_Pseudolabel_p10) |
 
 Predictions are aggregated via **Span-Cluster Consensus** — a greedy MBR approach that clusters overlapping spans across models, scores clusters by inter-model agreement, and refines boundaries by weighted vote.
 
